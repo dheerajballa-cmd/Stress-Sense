@@ -1,0 +1,2 @@
+model,strategy,accuracy,accuracy_percent,macro_f1,majority_class,majority_class_name,majority_count,total_windows,imbalance_ratio,dataset,task,class_0_normal_count,class_0_normal_percent,class_1_low_count,class_1_low_percent,class_2_high_count,class_2_high_percent,class_3_v.high_count,class_3_v.high_percent
+Majority-Class Baseline,Always predict class 0 (Normal),0.4339,43.39,0.1513,0,Normal,210,484,3.2,NeuroSense Synthetic (484 windows),4-class stress classification,210,43.39,83,17.15,126,26.03,65,13.43

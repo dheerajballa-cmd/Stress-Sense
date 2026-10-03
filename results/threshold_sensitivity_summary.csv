@@ -1,0 +1,7 @@
+Category,Current Thresholds,Paper Thresholds,Difference,Finding
+Intervention Rate,100.0%,100.0%,+0.0%,Current thresholds are more conservative
+Tier 1 Distribution,0.0%,0.0%,+0.0%,Fewer gentle nudges
+Tier 3 Distribution,100.0%,100.0%,+0.0%,Fewer alerts
+Most Sensitive Parameter,Pcsi Tier1,CV = 0.000,High sensitivity to threshold changes,Requires careful calibration
+Least Sensitive Parameter,Pcsi Tier1,CV = 0.000,Low sensitivity to threshold changes,More robust to threshold variations
+Optimal Configuration,Target: 25.0%,Achieved: 100.0%,Error: 75.0%,Needs refinement

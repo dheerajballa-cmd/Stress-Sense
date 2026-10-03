@@ -1,0 +1,3 @@
+model,strategy,accuracy,macro_f1,auc_roc,input_signals,n_features,n_windows,forecast_lead_min
+Majority-Class Baseline,Always predict class 0 (Normal),0.4339,0.1513,,None (class distribution only),0,484,0
+GSR-Only Random Forest (Baseline),Random Forest with 7 GSR features,0.9773,0.9751,0.9916,GSR only,7,484,0

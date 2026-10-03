@@ -1,0 +1,59 @@
+# ============================================================
+# config.yaml — Central hyperparameter and path configuration
+# ============================================================
+
+# ---- Paths ----
+paths:
+  dataset: "data/raw/NeuroSense_Synthetic_1000_clean.xlsx"
+  processed: "data/processed/"
+  results: "results/"
+
+# ---- Preprocessing ----
+preprocessing:
+  invalid_labels: ["No input"]
+  outlier_z_thresh: 3.0
+  gsr_lowpass_hz: 0.05       # Butterworth cutoff for GSR smoothing
+  sampling_rate_hz: 0.083    # ~1 sample per 12 seconds (dataset avg)
+
+# ---- Feature Extraction ----
+features:
+  window_size: 5             # rows per window (~50-60 seconds of data)
+  step_size: 2               # sliding step between windows
+
+# ---- Label Encoding ----
+labels:
+  Normal: 0
+  Low: 1
+  High: 2
+  V.High: 3
+
+# ---- LSTM-TCN Model ----
+model:
+  seq_len: 10                # number of windows per LSTM sequence
+  tcn_blocks: 4
+  tcn_channels: 64
+  tcn_dilations: [1, 2, 4, 8]
+  lstm_hidden: 128
+  lstm_layers: 2
+  dropout: 0.3
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 50
+
+# ---- Federated Learning ----
+federated:
+  num_clients: 4             # number of subjects used as FL clients
+  local_epochs: 5
+  rounds: 50
+  dp_epsilon: 1.0
+  dp_delta: 1.0e-5
+
+# ---- P-CSI ----
+pcsi:
+  weights:
+    slope: 0.30
+    recovery_latency: 0.25
+    peak_frequency: 0.20
+    discordance: 0.25
+  escalation_threshold_percentile: 85
+  chronic_hours: 72
