@@ -105,9 +105,13 @@ data/processed/
 data/simulated/
 !data/raw/NeuroSense_Synthetic_1000_clean.xlsx
 
-# WESAD dataset (too large for git)
-WESAD/WESAD/*/
+# WESAD dataset (too large for git - download separately)
+WESAD/WESAD/S*/
+WESAD/WESAD/*/*.pkl
+WESAD/WESAD/*/*.zip
+WESAD/WESAD/*/*.txt
 !WESAD/WESAD/README.txt
+!WESAD/WESAD/readme.txt
 
 # Experiment outputs
 output/
