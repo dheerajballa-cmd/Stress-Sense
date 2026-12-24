@@ -1,0 +1,141 @@
+# StressSense-360 Pipeline Configuration
+# ========================================
+# Central configuration for all pipeline constants
+
+# Window Configuration
+window:
+  size: 5                    # Number of records per window
+  step: 2                    # Records between windows (60% overlap)
+  sampling_interval: 15      # Expected seconds between records
+
+# Sequence Configuration
+sequence:
+  length: 10                 # Number of windows per sequence
+  num_features: 22           # Feature dimension per window
+
+# Feature Extraction
+features:
+  gsr_features: 7           # GSR features count
+  hrv_features: 8           # HRV features count
+  temp_features: 5          # Temperature features count
+  meta_features: 2          # Discordance + stress type
+  
+  # Subject baseline (can be overridden per subject)
+  baseline_temp: 32.5       # Baseline skin temperature (°C)
+
+# HRV Computation
+hrv:
+  window_duration: 60       # Seconds for rolling HRV calculation
+  max_beats: 30             # Maximum beats to retain
+  min_intervals: 5          # Minimum RR intervals needed for valid HRV
+  
+  # Outlier rejection bounds (physiological)
+  rr_min: 300               # Minimum RR interval (ms)
+  rr_max: 2000              # Maximum RR interval (ms)
+
+# P-CSI Computation
+pcsi:
+  # Component weights (must sum to 1.0)
+  weights:
+    S_t: 0.30               # Slope weight
+    R_t: 0.25               # Run length weight
+    N_t: 0.20               # Crossings weight
+    D_t: 0.25               # Discordance weight
+  
+  buffer_size: 10           # Forecast values to retain
+  slope_window: 5           # Window for slope calculation
+  threshold: 0.5            # Threshold for run detection and crossings
+  
+  # Standardization (per-subject)
+  min_history: 10           # Minimum samples for standardization
+
+# Intervention Tiers
+intervention:
+  # Data-driven thresholds (from threshold analysis)
+  thresholds:
+    tier1_pcsi: 16.53       # Tier 1: Nudge threshold
+    tier2_pcsi: 27.60       # Tier 2: Active intervention threshold
+    tier3_pcsi: 35.79       # Tier 3: Alert threshold
+    tier2_forecast: 0.98    # Tier 2 forecast probability trigger
+    tier3_forecast: 0.98    # Tier 3 forecast probability trigger
+  
+  # Message banks per tier
+  messages:
+    tier1_nudge:
+      - "Consider taking a brief pause to reset your focus."
+      - "A short breathing exercise might help maintain your calm."
+      - "It may be a good time for a quick stretch or movement break."
+    
+    tier2_active:
+      - "Your stress levels are elevated. Consider taking a 5-minute break."
+      - "Try the 4-7-8 breathing technique: inhale 4s, hold 7s, exhale 8s."
+      - "Step away from your screen and take a brief walk if possible."
+    
+    tier3_alert:
+      - "High stress detected. Please take immediate action to reduce stress."
+      - "Alert: Consider stopping current activity and engaging in relaxation."
+  
+  prevent_repeat: true      # Avoid immediate message repetition
+
+# Model Configuration
+model:
+  architecture: "HybridLSTMTCN"
+  input_dim: 22
+  num_classes: 4            # 0=baseline, 1=low, 2=medium, 3=high stress
+  
+  # Model paths
+  fp32_path: "results/models/Full LSTM-TCN (Multimodal)_fold1.pth"
+  int8_path: null           # Path to quantized model (if available)
+  
+  # Inference settings
+  device: "cpu"             # "cpu" or "cuda"
+  use_quantized: false      # Use INT8 quantized model
+
+# Validation Ranges
+validation:
+  gsr:
+    min: 0.0
+    max: 100.0
+    unit: "μS"
+  
+  bpm:
+    min: 30
+    max: 220
+    unit: "bpm"
+  
+  rr_interval:
+    min: 300
+    max: 2000
+    unit: "ms"
+  
+  temperature:
+    min: 20.0
+    max: 42.0
+    unit: "°C"
+
+# Output Configuration
+output:
+  base_dir: "output"
+  
+  # Inference logs
+  inference_log: "inference_log.jsonl"
+  
+  # Session logs directory structure
+  sessions_dir: "sessions"
+  session_format: "{subject_id}_{timestamp}.csv"
+  
+  # Field validation reports
+  field_report_dir: "field_report"
+
+# Logging
+logging:
+  level: "INFO"             # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s [%(levelname)s] %(message)s"
+  
+  # Component-specific log levels (optional overrides)
+  components:
+    window_buffer: "DEBUG"
+    sequence_buffer: "DEBUG"
+    inference: "INFO"
+    pcsi: "INFO"
+    intervention: "INFO"

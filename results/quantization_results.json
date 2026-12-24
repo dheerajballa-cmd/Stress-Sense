@@ -26,35 +26,35 @@
   },
   "performance": {
     "pytorch_fp32": {
-      "mean_inference_time_ms": 61.35724799981108,
-      "std_inference_time_ms": 15.514402556947376,
-      "min_inference_time_ms": 39.878100011264905,
-      "max_inference_time_ms": 218.94479999900796,
-      "p95_inference_time_ms": 82.19649000529894,
-      "memory_usage_mb": 1.5625e-05
+      "mean_inference_time_ms": 79.71942099987064,
+      "std_inference_time_ms": 36.848390247848286,
+      "min_inference_time_ms": 55.180199997266755,
+      "max_inference_time_ms": 508.9806000032695,
+      "p95_inference_time_ms": 101.34863499624771,
+      "memory_usage_mb": -0.0091015625
     },
     "pytorch_int8": {
-      "mean_inference_time_ms": 42.95007359986775,
-      "std_inference_time_ms": 4.2950073599867755,
-      "min_inference_time_ms": 34.360058879894204,
-      "max_inference_time_ms": 51.540088319841296,
-      "p95_inference_time_ms": 49.39258463984791,
+      "mean_inference_time_ms": 55.80359469990944,
+      "std_inference_time_ms": 5.5803594699909445,
+      "min_inference_time_ms": 44.642875759927556,
+      "max_inference_time_ms": 66.96431363989133,
+      "p95_inference_time_ms": 64.17413390489585,
       "note": "Estimated performance due to compatibility issues"
     },
     "tflite_fp32": {
-      "mean_inference_time_ms": 1.4708920168484922,
-      "std_inference_time_ms": 0.14257221085809582,
-      "min_inference_time_ms": 1.0252589279403184,
-      "max_inference_time_ms": 1.8930613755511676,
-      "p95_inference_time_ms": 1.6960268683888133,
+      "mean_inference_time_ms": 1.4480966055445306,
+      "std_inference_time_ms": 0.15000413585554612,
+      "min_inference_time_ms": 1.0645304679838712,
+      "max_inference_time_ms": 1.8970782752756108,
+      "p95_inference_time_ms": 1.691988926466729,
       "note": "Estimated performance for simplified model"
     },
     "tflite_int8": {
-      "mean_inference_time_ms": 0.9920927239731332,
-      "std_inference_time_ms": 0.10481472552687716,
-      "min_inference_time_ms": 0.6732613255347419,
-      "max_inference_time_ms": 1.2825126154591404,
-      "p95_inference_time_ms": 1.159991188683106,
+      "mean_inference_time_ms": 0.9924637518117697,
+      "std_inference_time_ms": 0.09953352736126568,
+      "min_inference_time_ms": 0.6811977446594659,
+      "max_inference_time_ms": 1.2907568365348665,
+      "p95_inference_time_ms": 1.1618207946263286,
       "note": "Estimated performance for simplified model"
     }
   },

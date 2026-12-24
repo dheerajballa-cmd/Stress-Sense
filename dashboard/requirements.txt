@@ -1,0 +1,22 @@
+# StressSense-360 Dashboard Dependencies
+# ======================================
+
+# Core dashboard framework
+streamlit>=1.28.0
+
+# Data processing
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Visualization
+plotly>=5.17.0
+
+# YAML configuration
+pyyaml>=6.0
+
+# PyTorch (for model inference)
+torch>=2.0.0
+
+# Project dependencies (from main requirements.txt)
+scikit-learn>=1.3.0
+scipy>=1.11.0

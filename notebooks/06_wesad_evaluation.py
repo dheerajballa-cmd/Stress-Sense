@@ -141,7 +141,7 @@ def evaluate_wesad(model, X_test, y_test):
     except:
         auc = 0.5
         
-    return acc, f1, auc
+    return acc, f1, auc, all_true, all_preds, all_probs
 
 def main():
     section("WESAD Majority-Class Baseline")
@@ -172,7 +172,25 @@ def main():
         X_tr_fit, y_tr_fit = X_tr[:-val_size], y_tr[:-val_size]
         
         model = train_wesad_binary(X_tr_fit, y_tr_fit, X_val, y_val, input_dim)
-        acc, f1, auc = evaluate_wesad(model, X_te, y_te)
+        acc, f1, auc, y_true, y_pred, y_probs = evaluate_wesad(model, X_te, y_te)
+        
+        # Log predictions for results pipeline
+        from src.modeling.log_helpers import log_predictions
+        import numpy as np
+        log_predictions(
+            experiment_name="wesad_evaluation",
+            fold=fold + 1,
+            y_true=np.array(y_true),
+            y_pred=np.array(y_pred),
+            y_scores=np.array(y_probs),
+            metadata={
+                "model_config": "LSTM-TCN Binary",
+                "dataset": "WESAD",
+                "accuracy": acc,
+                "f1_score": f1,
+                "auc_roc": auc
+            }
+        )
         
         print(f"Fold {fold+1}: Acc={acc:.4f}, F1={f1:.4f}, AUC={auc:.4f}")
         metrics.append({'accuracy': acc, 'f1': f1, 'auc': auc})

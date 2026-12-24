@@ -89,6 +89,24 @@ def run_experiment(X_seq, y_seq, forecast_labels, groups, input_dim, model_name,
         
         eval_metrics = evaluate_model(model, X_te, y_te, forecast_te)
         
+        # Log predictions for results pipeline
+        from src.modeling.log_helpers import log_predictions
+        log_predictions(
+            experiment_name="ablation_study",
+            fold=fold + 1,
+            y_true=np.array(eval_metrics['true_labels']),
+            y_pred=np.array(eval_metrics['pred_labels']),
+            y_scores=np.array(eval_metrics['pred_probs']),
+            metadata={
+                "model_config": model_name,
+                "architecture_override": architecture_override,
+                "accuracy": eval_metrics['accuracy'],
+                "macro_f1": eval_metrics['macro_f1'],
+                "auc_roc": eval_metrics['auc_roc'],
+                "forecast_auc": eval_metrics['forecast_auc']
+            }
+        )
+        
         print(f"  Fold {fold+1} Results: Acc = {eval_metrics['accuracy']:.4f} | F1 = {eval_metrics['macro_f1']:.4f} | AUC = {eval_metrics['auc_roc']:.4f} | Forecast AUC = {eval_metrics['forecast_auc']:.4f}")
         
         eval_metrics['fold'] = fold + 1

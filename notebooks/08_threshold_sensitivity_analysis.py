@@ -376,6 +376,29 @@ class ThresholdSensitivityAnalyzer:
         tier_counts, total_interventions = self._count_interventions_with_thresholds(recommended_thresholds)
         actual_rate = total_interventions / len(self.pcsi_scores)
         
+        # Log threshold analysis results for results pipeline
+        from src.modeling.log_helpers import log_predictions
+        log_predictions(
+            experiment_name="threshold_sensitivity",
+            fold=None,  # No folds in threshold analysis
+            y_true=None,  # No ground truth for intervention counting
+            y_pred=None,
+            metadata={
+                "pcsi_tier1_threshold": recommended_thresholds['pcsi_tier1'],
+                "pcsi_tier2_threshold": recommended_thresholds['pcsi_tier2'], 
+                "pcsi_tier3_threshold": recommended_thresholds['pcsi_tier3'],
+                "forecast_tier2_threshold": recommended_thresholds['forecast_tier2'],
+                "forecast_tier3_threshold": recommended_thresholds['forecast_tier3'],
+                "target_intervention_rate": target_intervention_rate,
+                "actual_intervention_rate": actual_rate,
+                "total_interventions": total_interventions,
+                "tier1_count": tier_counts.get(1, 0),
+                "tier2_count": tier_counts.get(2, 0),
+                "tier3_count": tier_counts.get(3, 0),
+                "n_samples": len(self.pcsi_scores)
+            }
+        )
+        
         print(f"\nRecommended threshold configuration:")
         print(f"  P-CSI: {recommended_thresholds['pcsi_tier1']:.2f} / {recommended_thresholds['pcsi_tier2']:.2f} / {recommended_thresholds['pcsi_tier3']:.2f}")
         print(f"  Forecast: - / {recommended_thresholds['forecast_tier2']:.2f} / {recommended_thresholds['forecast_tier3']:.2f}")

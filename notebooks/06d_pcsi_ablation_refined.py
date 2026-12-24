@@ -203,6 +203,41 @@ def run_refined_ablation():
         baseline_prec, baseline_rec, _, _ = precision_recall_fscore_support(forecast_val, baseline_preds, average='binary')
         pcsi_prec, pcsi_rec, _, _ = precision_recall_fscore_support(forecast_val, pcsi_preds, average='binary')
         
+        # Log predictions for results pipeline
+        from src.modeling.log_helpers import log_predictions
+        
+        # Log baseline predictions
+        log_predictions(
+            experiment_name="pcsi_ablation",
+            fold=fold + 1,
+            y_true=forecast_val,
+            y_pred=baseline_preds,
+            y_scores=forecast_probs,
+            metadata={
+                "method": "baseline",
+                "threshold": baseline_thresh,
+                "f1_score": baseline_f1,
+                "precision": baseline_prec,
+                "recall": baseline_rec
+            }
+        )
+        
+        # Log P-CSI predictions  
+        log_predictions(
+            experiment_name="pcsi_ablation",
+            fold=fold + 1,
+            y_true=forecast_val,
+            y_pred=pcsi_preds,
+            y_scores=forecast_probs,
+            metadata={
+                "method": "pcsi_enhanced",
+                "pcsi_thresholds": f"{pcsi_thresholds[0]:.2f},{pcsi_thresholds[1]:.2f},{pcsi_thresholds[2]:.2f}",
+                "f1_score": pcsi_f1,
+                "precision": pcsi_prec,
+                "recall": pcsi_rec
+            }
+        )
+        
         print(f"  Baseline: F1={baseline_f1:.4f}, Prec={baseline_prec:.4f}, Rec={baseline_rec:.4f}")
         print(f"  P-CSI:    F1={pcsi_f1:.4f}, Prec={pcsi_prec:.4f}, Rec={pcsi_rec:.4f}")
         print(f"  Improvement: F1={pcsi_f1-baseline_f1:+.4f}, Prec={pcsi_prec-baseline_prec:+.4f}, Rec={pcsi_rec-baseline_rec:+.4f}")
@@ -254,6 +289,7 @@ def run_refined_ablation():
     t_stat, p_value = ttest_rel(baseline_metrics['f1'], pcsi_metrics['f1'])
     
     print(f"\nStatistical Analysis:")
+    print(f"  Test: Paired t-test (ttest_rel)")
     print(f"  Mean F1 improvement: {np.mean(f1_improvement):+.4f}")
     print(f"  P-value: {p_value:.4f}")
     print(f"  Significant at α=0.05: {'✓' if p_value < 0.05 else '✗'}")
