@@ -15,3 +15,5 @@ tqdm>=4.65.0
 joblib>=1.3.0
 optuna>=3.0.0
 pytest>=7.0.0
+pyserial>=3.5  # For serial communication with NeuroSense Glove
+paho-mqtt>=2.0  # For MQTT streaming and IoT integration

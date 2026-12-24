@@ -231,10 +231,21 @@ for _, row in df.iterrows():
 
 ### 5️⃣ **MQTT Streaming (Best for Real-Time)** 📡
 
-For live streaming from MQTT broker:
+**⚠️ Important:** This requires:
+1. An MQTT broker running (e.g., Mosquitto)
+2. `paho-mqtt` library installed: `pip install paho-mqtt`
+3. Sensor devices publishing to the broker
 
+**Launch:**
 ```bash
+# Install MQTT library first
+pip install paho-mqtt
+
+# Connect to public test broker
 python scripts/stream_infer_and_train.py --broker test.mosquitto.org --topic stress_sense/#
+
+# Or connect to local broker
+python scripts/stream_infer_and_train.py --broker localhost --topic sensor/data
 ```
 
 **Options:**
@@ -244,6 +255,8 @@ python scripts/stream_infer_and_train.py --broker test.mosquitto.org --topic str
 - `--lr`: Learning rate for online training (default: 0.001)
 
 **Use when:** You have live data streaming from MQTT sensors
+
+**Note:** If you don't have an MQTT broker set up, use the dashboard or `run_pipeline.py` instead.
 
 ---
 

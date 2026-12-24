@@ -55,6 +55,18 @@ StressSense-360 provides an **honest, methodologically rigorous approach** to ph
 
 ### 🚀 Quick Start: Run the Pipeline
 
+**Installation:**
+```bash
+# Install core dependencies
+pip install -r requirements.txt
+
+# Install dashboard dependencies
+pip install -r dashboard/requirements.txt
+
+# Optional: Install MQTT support (for live streaming)
+pip install paho-mqtt pyserial
+```
+
 **Three ways to run the pipeline:**
 
 1. **Interactive Dashboard** (Recommended):
